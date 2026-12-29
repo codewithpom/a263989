@@ -1,0 +1,11 @@
+name: lean
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+      - run: '! grep -nE "sorry|native_decide|^axiom" A263989.lean'
+      - run: python3 verify.py
